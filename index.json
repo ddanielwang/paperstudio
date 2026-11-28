@@ -72,12 +72,12 @@
       },
       "versions": [
         {
-          "version": "1.0.2",
-          "publishTimestamp": 1795836728,
+          "version": "1.0.3",
+          "publishTimestamp": 1795837854,
           "source": {
             "type": "git",
             "url": "https://github.com/ddanielwang/paperstudio",
-            "commit": "c36ba589dbfc4710fa878f3c7259a145d2bef23c"
+            "commit": "e7688068e12dbb74439fbc25dd5e67a9982ce2f5"
           },
           "engines": {
             "dsh": ">=0.2.2-0 <0.3.0"
