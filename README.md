@@ -11,8 +11,8 @@
 # 跟随默认分支
 dsh plugin --profile desktop add github:ddanielwang/paperstudio
 
-# 固定到 1.0.1 标签，避免后续提交改变安装内容
-dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.1
+# 固定到 1.0.2 标签，避免后续提交改变安装内容
+dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.2
 ```
 
 把 `desktop` 换成你的 profile 名。git 安装获取的是仓库源码；本仓库已提交构建好的 `client.js`，不需要额外构建步骤，也不需要 allowlist 构建脚本。
@@ -20,25 +20,25 @@ dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.1
 ### 在 DSH Discover 中添加索引
 
 ```
-https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
+https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
 ```
 
 如果 `cdn.jsdelivr.net` 在你的网络不可达，改用同一索引的镜像（内容完全一致）：
 
 ```
-https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
-https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
-https://raw.githubusercontent.com/ddanielwang/paperstudio/v1.0.1/index.json
+https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
+https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
+https://raw.githubusercontent.com/ddanielwang/paperstudio/v1.0.2/index.json
 ```
 
 Plugins → Experimental → 打开 **Custom plugin indexes** → Discover → Manage index sources → 粘贴上面的 URL。
 
-> 请使用 `v1.0.1`。`v1.0.0` 的包元数据指向旧仓库名 `paperstudio-dsh`，已被 1.0.1 取代；不要使用 v1.0.0 的索引地址。
+> 请使用 `v1.0.2`。`v1.0.0` 的包元数据指向旧仓库名 `paperstudio-dsh`，已被 1.0.2 取代；不要使用 v1.0.0 的索引地址。
 
 ### 离线安装包
 
 ```sh
-dsh plugin --profile desktop add ./paperstudio-dsh-1.0.1.tgz
+dsh plugin --profile desktop add ./paperstudio-dsh-1.0.2.tgz
 ```
 
 - 适配范围：DSH `>=0.2.2-0 <0.3.0`（开发与验证版本为 `0.2.2-rc.5`）。
