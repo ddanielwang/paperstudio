@@ -255,13 +255,15 @@ PaperStudio 以公开 GitHub 仓库 + 自包含的 format-1 索引分发。DeepS
 
 ## Release notes
 
-- **1.0.2** — repository URL corrected to `ddanielwang/paperstudio`; explicit SPDX `MIT` in `package.json`; `dsh.bundle` retained and `main` added; bilingual README and standard MIT text so GitHub detects MIT.
+- **1.0.2** — repository URL corrected to `ddanielwang/paperstudio`; package metadata fixed (explicit SPDX `MIT` in `package.json`, `dsh.bundle` retained, `main` added).
+- **Documentation (main)** — README rewritten in English and Chinese; standard MIT license text restored so GitHub detects MIT; the SPDX identifier remains declared in `package.json`.
 - **1.0.1** — fixed the repository URL from the initial `paperstudio-dsh` path.
 - **1.0.0** — first public release.
 
 **中文**
 
-- **1.0.2** — 仓库地址修正为 `ddanielwang/paperstudio`；`package.json` 明确声明 SPDX `MIT`；保留 `dsh.bundle` 并补充 `main`；README 改为中英双语，LICENSE 恢复标准 MIT 文本，确保 GitHub 能识别 MIT。
+- **1.0.2** — 仓库地址修正为 `ddanielwang/paperstudio`；包元数据修复（`package.json` 明确声明 SPDX `MIT`，保留 `dsh.bundle`，补充 `main`）。
+- **文档更新（main）** — README 改为中英双语；LICENSE 恢复标准 MIT 文本，确保 GitHub 能识别 MIT；SPDX 标识仍声明在 `package.json`。
 - **1.0.1** — 修正初始版本中的 `paperstudio-dsh` 仓库路径。
 - **1.0.0** — 首个公开版本。
 
