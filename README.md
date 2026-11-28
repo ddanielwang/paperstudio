@@ -1,117 +1,281 @@
-# PaperStudio｜全能科研论文精读助手
+# PaperStudio
 
-> 面向英文学术论文精读的 DSH Web GUI 工作台：**全文锚定 · 局部精读 · 原文循证 · 术语与符号沉淀 · 结构化笔记**。
-> A full-paper anchored reading studio for English academic papers in the DSH Web GUI.
+**Full-paper anchored reading studio for English academic papers — a DeepSeek Harness (DSH) plugin.**
 
-## 安装 / Install
+**面向英文学术论文精读的全文锚定工作台 —— DeepSeek Harness（DSH）插件。**
 
-### 从 GitHub 安装（当前发布渠道）
+Release `1.0.2` · License MIT · DSH `>=0.2.2-0 <0.3.0` · [GitHub repository](https://github.com/ddanielwang/paperstudio)
+
+---
+
+## Overview
+
+PaperStudio is a reading workspace for students and researchers working through English academic papers. Local questions often lose the symbols, assumptions and context defined earlier in the paper. PaperStudio solves that by making one rule explicit: **every passage-level request carries the target passage, the locked full-paper anchor, and the accumulated glossary/notation table at the same time.**
+
+The plugin runs inside DeepSeek Harness. It adds a launcher below the chat composer and opens a full-screen workspace with a paper input column, a passage column, and three result tabs: analysis and evidence, glossary and notation, and a structured research notebook.
+
+**中文**
+
+PaperStudio 是面向学生与科研人员的英文学术论文精读工作台。局部提问时，模型很容易丢掉论文前文定义过的符号、假设与背景。PaperStudio 用一条明确规则解决这个问题：**每一次局部请求都同时携带「目标段落 + 已锁定的全文核心档案 + 已积累的术语/符号表」**。
+
+插件运行在 DeepSeek Harness 中：在输入框下方增加一个入口，打开全屏工作台；左栏负责论文与段落输入，右栏有三个标签页——解析与循证、术语与符号、结构化笔记本。
+
+## Features
+
+- **Global paper context.** Import a PDF (text extracted locally) or paste the full paper/Markdown. PaperStudio reads the paper once, builds a compact **Full-Paper Anchor** (core question, method line, key premises) and locks it for the rest of the session.
+- **Five passage actions.** Precise Chinese translation with English term pairs, paragraph summary, plain-language intuition (ELI5), term/notation explainer, and a 2–3 question comprehension quiz with hidden answers.
+- **Custom questions.** Ask anything about the current passage or the whole paper; the scope is explicit.
+- **Find Evidence.** Search the whole paper for a claim and receive a verdict — supported, partially supported, or not stated — with verbatim English quotes, section clues and a Chinese reading. Every quote is checked against the stored paper text; unmatched quotes are flagged and can downgrade the verdict.
+- **Glossary & notation tracker.** Symbols and terms are extracted incrementally after each analysis, with manual add/edit/delete and search.
+- **Structured notebook.** Turn any AI card into an editable note, tag it, assign a section, filter by tag or section, and export the whole paper — anchor, glossary and notes — as Markdown.
+- **Local-first.** Paper text, anchor, glossary, cards and notes live in the browser's `localStorage`; PDF extraction never leaves the machine.
+
+**中文**
+
+- **全文上下文。** 支持 PDF（本地提取文本）或粘贴整篇论文/Markdown。论文只通读一次，生成并锁定精简的**全文核心档案**（核心问题、方法主线、关键前置设定），后续所有请求自动携带。
+- **五个局部动作。** 精准翻译（含英文术语对照）、段落总结、通俗直觉解释（ELI5）、专有名词/符号拆解、2–3 道隐藏答案的理解检测题。
+- **自定义提问。** 可针对当前段落或整篇论文提问，范围明确。
+- **寻找原文依据。** 在整篇论文中检索一个主张，给出「明确支持 / 部分支持 / 原文未提及」的结论，附逐字英文引文、章节线索与中文解读。每条引文都会与本地保存的原文核对；未命中的会被标记，并可能降低结论等级。
+- **术语与符号追踪本。** 每次解析后自动增量抽取，支持手动新增、编辑、删除与搜索。
+- **结构化笔记本。** 任意 AI 卡片可编辑后归档，支持标签与章节、按标签/章节筛选，并一键导出整篇论文（核心档案 + 术语表 + 笔记）为 Markdown。
+- **本地优先。** 论文文本、核心档案、术语表、卡片与笔记保存在浏览器 `localStorage`；PDF 提取全程在本机完成。
+
+## How the context works
+
+1. Import the paper.
+2. PaperStudio generates a Full-Paper Anchor and locks it as read-only.
+3. Every later request sends the anchor, the target passage and the current glossary together.
+4. Cards record what was actually sent (anchor present or not, glossary size, paper length), so the UI never claims context it did not use.
+
+**中文**
+
+1. 载入论文。
+2. 自动生成全文核心档案，并以只读方式锁定。
+3. 之后每次请求都同时发送核心档案、目标段落和当前术语表。
+4. 解析卡片会记录本次实际携带的上下文（是否带档案、术语条数、论文长度），界面不会声称使用了并不存在的上下文。
+
+## Installation
+
+### From GitHub (recommended)
 
 ```sh
-# 跟随默认分支
-dsh plugin --profile desktop add github:ddanielwang/paperstudio
+# Pin the release tag
+dsh plugin --profile <profile> add github:ddanielwang/paperstudio#v1.0.2
 
-# 固定到 1.0.2 标签，避免后续提交改变安装内容
-dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.2
+# Or track the default branch
+dsh plugin --profile <profile> add github:ddanielwang/paperstudio
 ```
 
-把 `desktop` 换成你的 profile 名。git 安装获取的是仓库源码；本仓库已提交构建好的 `client.js`，不需要额外构建步骤，也不需要 allowlist 构建脚本。
+Replace `<profile>` with your DSH profile name (for example `desktop`). The repository ships the built `client.js`, so a git install needs no build step and no build-script allowlist.
 
-### 在 DSH Discover 中添加索引
+### From the Discover index
 
-```
-https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
-```
-
-如果 `cdn.jsdelivr.net` 在你的网络不可达，改用同一索引的镜像（内容完全一致）：
+Add this URL as an index source in DSH: **Plugins → Experimental → Custom plugin indexes → Discover → Manage index sources**.
 
 ```
 https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
+```
+
+The same index is mirrored at:
+
+```
 https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
 https://raw.githubusercontent.com/ddanielwang/paperstudio/v1.0.2/index.json
+https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.2/index.json
 ```
 
-Plugins → Experimental → 打开 **Custom plugin indexes** → Discover → Manage index sources → 粘贴上面的 URL。
+The index pins the install source to a specific commit. Use `v1.0.2`; `v1.0.0` and `v1.0.1` are historical releases.
 
-> 请使用 `v1.0.2`。`v1.0.0` 的包元数据指向旧仓库名 `paperstudio-dsh`，已被 1.0.2 取代；不要使用 v1.0.0 的索引地址。
+### Offline
 
-### 离线安装包
+Create a tarball and install it on another machine:
 
 ```sh
-dsh plugin --profile desktop add ./paperstudio-dsh-1.0.2.tgz
+npm pack
+dsh plugin --profile <profile> add ./paperstudio-dsh-1.0.2.tgz
 ```
 
-- 适配范围：DSH `>=0.2.2-0 <0.3.0`（开发与验证版本为 `0.2.2-rc.5`）。
-- 许可证：MIT。仓库同时包含 `index.json` 与图标，索引可直接由 jsDelivr 提供。
+**中文**
 
-## 它解决什么问题 / What problem it solves
+### 从 GitHub 安装（推荐）
 
-局部提问时，模型常常丢掉前文定义过的符号、假设和背景，于是回答开始“漂”。PaperStudio 的规则是：**每一次局部解析，都必须同时携带【目标局部段落 + 全文核心档案 + 已有术语/符号表】**。
+把 `<profile>` 换成你的 DSH profile 名（例如 `desktop`）。仓库已包含构建好的 `client.js`，git 安装不需要额外构建，也不需要放行构建脚本。
 
-- **全文核心档案（Full-Paper Anchor）**：载入论文后自动通读全文，生成并锁定「核心问题 · 方法主线 · 关键前置设定」。档案只读，后续所有请求都会带上它。
-- **局部精读**：粘贴正在读的段落或公式，一键触发翻译、总结、直觉解释、名词拆解、练习题。
-- **原文循证**：在整篇论文中找依据，只接受逐字引用；引文会与本地原文逐字比对，未命中的会显式标记，绝不让模型“编引用”蒙混过关。
-- **知识沉淀**：术语/符号表自动增量更新，可手改；AI 输出可编辑后归档进笔记本，按标签/章节整理，一键导出整篇 Markdown。
+### 从 Discover 索引安装
 
-## 打开方式 / Where to find it
+在 DSH 中打开 **Plugins → Experimental → 打开 Custom plugin indexes → Discover → Manage index sources**，添加上面的 `fastly` 地址即可；其余三个是同一索引的镜像。索引会把安装源固定到具体提交。请使用 `v1.0.2`；`v1.0.0` 与 `v1.0.1` 是历史版本。
 
-1. 打开任意 Web 会话。
-2. 在输入框下方点击 **PaperStudio 科研精读 / Paper reading studio**。
-3. 左侧顶部点 **载入示例论文**，或 **上传 PDF / 粘贴全文**。载入后会自动生成并锁定全文核心档案（可能需要 1–3 分钟）。
-4. 左侧粘贴正在精读的段落（示例论文会预填一段公式），点击快捷动作。
-5. 右侧切换三个标签页：**解析与循证**、**术语与符号**、**结构化笔记**。
+### 离线安装
 
-## 验收流程 / Acceptance walkthrough
+在仓库中执行 `npm pack`，把生成的 `.tgz` 拷到目标机器后用上面的命令安装。
 
-1. **载入示例论文** → 等待“档案已锁定”。
-2. 在左栏粘贴/确认示例公式段落（`$$\Delta h_t = ...$$`）。
-3. 点 **通俗直觉解释** → 右栏出现结构化卡片，公式正常渲染。
-4. 在“寻找原文依据”输入 `找到支持 SG-LoRA 比基线方法收敛更快的原文` → 得到「明确支持」+ 逐字英文引文（带“逐字核对通过”徽标）+ 中文解读。
-5. 点 **生成检测练习题** → 2–3 道选择题，先作答/再展开解析。
-6. 切到 **术语与符号**：解析后已自动增量同步；也可点“增量同步新符号”或手动新增/编辑/删除。
-7. 在任意卡片右上角点 **编辑并加入笔记** → 修改后保存 → 切到 **结构化笔记** → 点 **导出整篇 Markdown**（同时复制到剪贴板）。
-8. 刷新页面：论文、档案、术语、卡片、笔记都还在（localStorage）。
+## Quick start
 
-## 三个标签页 / The three tabs
+1. Open any Web session and click **PaperStudio 科研精读 / Paper reading studio** below the composer.
+2. Click **载入示例论文 / Load sample paper** and wait for the anchor to be locked.
+3. The sample passage is prefilled; run **通俗直觉解释 / ELI5**.
+4. Enter an evidence claim such as `找到支持 SG-LoRA 比基线方法收敛更快的原文` and click **检索依据 / Find evidence**.
+5. Run **生成检测练习题 / Quiz**, answer a question, then reveal the explanation.
+6. Switch to **术语与符号 / Glossary** — entries will already be synced; try **增量同步新符号** or edit a row.
+7. On any AI card click **编辑并加入笔记 / Edit and save to notebook**, polish the draft, save, then open **结构化笔记 / Notebook** and click **导出整篇 Markdown / Export Markdown**.
+8. Refresh the page: paper, anchor, glossary, cards and notes survive.
 
-| 标签页 | 内容 |
-| --- | --- |
-| 解析与循证 / Analysis & Evidence | 每个动作的 AI 结构化卡片、练习题交互、原文依据检索结果；卡片支持 LaTeX 渲染、复制 Markdown、删除、编辑并加入笔记。 |
-| 术语与符号 / Glossary & Notation | 表格：符号 / 英文原词、中文含义、物理/算法说明、首次出现语境；自动同步 + 手动增删改 + 搜索筛选。 |
-| 结构化笔记 / Research Notebook | 新建自由笔记、编辑 AI 归档笔记、标签筛选、按章节整理、导出整篇 Markdown。 |
+**中文**
 
-## 模型调用与数据 / Model calls and data
+1. 打开任意 Web 会话，点击输入框下方的 **PaperStudio 科研精读 / Paper reading studio**。
+2. 点 **载入示例论文 / Load sample paper**，等待核心档案锁定。
+3. 示例段落已预填；点 **通俗直觉解释 / ELI5**。
+4. 在「寻找原文依据」输入 `找到支持 SG-LoRA 比基线方法收敛更快的原文`，点 **检索依据 / Find evidence**。
+5. 点 **生成检测练习题 / Quiz**，先作答，再展开解析。
+6. 切到 **术语与符号 / Glossary**：条目已自动同步；可试「增量同步新符号」或直接编辑。
+7. 在任意 AI 卡片上点 **编辑并加入笔记 / Edit and save to notebook**，润色后保存；切到 **结构化笔记 / Notebook**，点 **导出整篇 Markdown / Export Markdown**。
+8. 刷新页面：论文、核心档案、术语、卡片与笔记都会保留。
 
-- 每个动作调用一次当前默认模型路由；**新段落**在解析后还会自动做一次术语增量同步（同一段落只自动同步一次）。
-- 发送内容：目标段落（找依据时是整篇论文）、全文核心档案、术语表；不发送本地笔记以外的其他数据。
-- 论文全文、核心档案、术语表、卡片与笔记保存在本机浏览器 `localStorage`，键名 `paperstudio.workspace.v1`，不上传服务器。
-- PDF 文本提取在浏览器本地完成，不联网。
-- 停用插件后入口消失；已保存的数据仍留在浏览器中。
+## The three tabs
 
-## 已知限制 / Known limitations
+| Tab | English | 中文 |
+| --- | --- | --- |
+| Analysis & Evidence | Structured cards for each action, interactive quizzes, and evidence search with verdicts and verified quotes. Each card can be copied, deleted, or edited into a note. | 每个动作的结构化卡片、可作答的练习题、带结论与引文核对的原文依据检索。卡片支持复制、删除、编辑后入笔记。 |
+| Glossary & Notation | Symbol/English term, Chinese meaning, algorithm/physics note, first-seen context, source tag, and manual CRUD. | 符号/英文原词、中文含义、算法/物理说明、首次出现语境、来源标记，以及手动增删改。 |
+| Research Notebook | Free notes and archived AI cards, tag and section filters, Markdown export. | 自由笔记与归档的 AI 卡片、标签/章节筛选、Markdown 导出。 |
 
-- **扫描版 PDF 无法提取**：提取器依赖 PDF 内嵌文本层。若遇到扫描件或字体无法映射，会自动打开“粘贴全文”表单并提示改用粘贴文本。
-- PDF 解析与术语同步都可以点“取消”；取消后不会替换当前论文，也不会合并未完成的术语结果。
-- 论文全文上限 200,000 字符；单次段落上限 12,000 字符。模型单次最多读取约 90,000 字符（超长论文按首尾窗口截断，界面会显式标注），截断范围内的内容不会进入该次请求。
-- 模型输出不保证正确。找依据的引文会在 Host 端与本地原文逐字比对；未匹配的引用会被标黄/降级（如把“明确支持”降为“部分支持”），仍需人工判断。
-- 每篇论文只保留一份当前工作区；载入新论文会替换当前术语表、卡片与笔记（会先显示应用内确认，建议先导出 Markdown）。
-- “编辑全文”会立即用新全文重建核心档案；重建完成前旧档案标记为“待更新”，重建失败时旧档案仍保留。
-- 练习题不判分入库：作答与展开状态只保留在当前页面会话中。
+> The table is a compact bilingual index; the detailed behavior below is written in both languages. / 上表是紧凑的双语索引；下面的细节同样以中英双语给出。
 
-## 开发 / Development
+## Find Evidence: the quote rule
 
-```bash
-# 构建工具（仅构建需要，不进入运行时依赖）
+The evidence action is intentionally strict:
+
+- It must return one of three verdicts: **supported**, **partial**, or **absent**.
+- Every quote must be copied verbatim from the paper. The Host compares each quote with the stored paper text (normalizing whitespace, quotes and ligatures).
+- If no quote can be verified, the verdict is downgraded to **partial** (or **absent** when no quote was returned) and the card explains why.
+- The UI marks each quote as **verified** or **unverified**; unverified quotes remain visible but are visually flagged.
+
+This is designed to make fabricated citations obvious rather than silently plausible.
+
+**中文**
+
+「寻找原文依据」刻意做得很严格：
+
+- 结论只能是 **明确支持 / 部分支持 / 原文未提及**。
+- 每条引文必须逐字摘自论文；Host 会把引文与本地保存的原文逐字比对（统一空白、引号与连字）。
+- 如果没有任何引文通过核对，结论会降级为 **部分支持**（没有返回引文时降级为 **原文未提及**），并在卡片上说明原因。
+- 界面会为每条引文标记 **已核对 / 未核对**；未通过的引文仍会显示，但会明显标记。
+
+这样做的目的，是让编造的引用一眼可见，而不是看起来“很像真的”。
+
+## Data, privacy and model calls
+
+- **Local storage.** The workspace is stored in `localStorage` under `paperstudio.workspace.v1`: paper text, anchor, glossary, cards, notes and draft passage. It is not uploaded by the plugin.
+- **Model calls.** Each action sends the relevant passage (or the whole paper for whole-paper questions and evidence), the anchor, and the glossary to the model route selected in DSH. There is no additional PaperStudio server.
+- **PDF extraction.** Performed locally in the browser. Scanned PDFs and fonts that cannot be mapped to Unicode are reported, and the paste form is opened instead.
+- **No telemetry.** The plugin does not include analytics, remote logging or telemetry.
+- **Export.** Use the notebook's Markdown export to back up the workspace before clearing site data or replacing a paper.
+
+**中文**
+
+- **本地存储。** 工作区保存在 `localStorage` 的 `paperstudio.workspace.v1`：论文文本、核心档案、术语表、卡片、笔记与段落草稿。插件不会上传这些数据。
+- **模型调用。** 每个动作会把相关段落（整篇提问与找依据时为整篇论文）、核心档案与术语表发送到你在 DSH 中选择的模型路由；没有额外的 PaperStudio 服务器。
+- **PDF 提取。** 完全在浏览器本地完成。扫描件或无法映射到 Unicode 的字体会被识别，并自动打开“粘贴全文”表单。
+- **无遥测。** 插件不包含统计、远程日志或遥测。
+- **导出。** 在清除站点数据或替换论文前，请先用笔记本的 Markdown 导出备份。
+
+## Compatibility and limits
+
+- **DSH:** tested on `0.2.2-rc.5`; `engines.dsh` is `>=0.2.2-0 <0.3.0`.
+- **Paper size:** up to 200,000 characters of stored paper text. A single model request reads at most about 90,000 characters; longer papers are windowed head/tail and the UI marks it.
+- **Passage size:** up to 12,000 characters per analysis.
+- **Scanned PDFs:** no OCR. Use the paste form when a PDF has no usable text layer.
+- **Model output:** generated content is not guaranteed correct. Evidence quotes are verified, but the analysis and explanations still need human judgment.
+- **Workspace scope:** one active paper per browser workspace. Loading a new paper replaces the glossary, cards and notes after an in-app confirmation.
+- **Local development copy:** if you also installed the local development bundle `@local/paperstudio`, do not install the Git release into the same profile — both use the patch row id `paperstudio`. Test the release in a clean profile.
+
+**中文**
+
+- **DSH：** 在 `0.2.2-rc.5` 上验证；`engines.dsh` 为 `>=0.2.2-0 <0.3.0`。
+- **论文长度：** 保存上限 200,000 字符；单次模型请求最多读取约 90,000 字符，超长论文按首尾窗口截断，界面会标注。
+- **段落长度：** 单次分析上限 12,000 字符。
+- **扫描版 PDF：** 不做 OCR。PDF 没有可用文本层时，请使用“粘贴全文”。
+- **模型输出：** 生成内容不保证正确。引文会核对，但解析与解释仍需人工判断。
+- **工作区范围：** 每个浏览器工作区同时只有一篇当前论文。载入新论文会在应用内确认后替换术语表、卡片与笔记。
+- **本地开发版冲突：** 如果你已安装本地开发包 `@local/paperstudio`，不要在同一 profile 中再装 Git 发布版——两者都使用 patch row id `paperstudio`。请在干净 profile 中测试发布版。
+
+## Development
+
+### Build the client bundle
+
+```sh
 npm install --no-save katex@0.16.22 esbuild@0.25.10
 node scripts/build-client.mjs
 ```
 
-- `index.js`：Host 半部，注册内部命令 `paperstudio`，负责模型请求、JSON 校验、引文逐字核对。
-- `src/client.jsx`：Client 入口，注册输入框下方入口与聊天里的命令状态行。
-- `src/views.jsx`：工作台 UI（左栏输入、右栏三标签页、编辑弹窗）。
-- `src/studio.jsx`：状态、localStorage、动作编排与 Markdown 导出。
-- `src/pdf-text.js`：零依赖 PDF 文本提取器（对象流 / Flate / ToUnicode CMap / 内容流解析）。
-- `src/ui.jsx`：KaTeX 渲染、轻量 Markdown、图标、对话框。
-- `client.js`：由 `scripts/build-client.mjs` 生成的浏览器包，已随包提供。
+The build writes `client.js`. The runtime has no external npm dependencies; KaTeX is bundled at build time under its MIT license (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
-KaTeX 以 MIT 许可随包分发，见 `THIRD_PARTY_NOTICES.md`。
+### Project structure
+
+| Path | Purpose |
+| --- | --- |
+| [`index.js`](index.js) | Host half: registers the internal `paperstudio` command, calls the selected model, validates JSON, verifies evidence quotes. |
+| [`src/client.jsx`](src/client.jsx) | Client entry: registers the composer launcher and the chat command row. |
+| [`src/views.jsx`](src/views.jsx) | Workspace UI: paper panel, passage panel, three tabs, dialogs. |
+| [`src/studio.jsx`](src/studio.jsx) | State, localStorage, action orchestration, Markdown export. |
+| [`src/pdf-text.js`](src/pdf-text.js) | Dependency-free PDF text extraction (object streams, Flate, ToUnicode CMaps, content streams). |
+| [`src/ui.jsx`](src/ui.jsx) | KaTeX rendering, lightweight Markdown, icons, modal dialog. |
+| [`src/styles.js`](src/styles.js) | Theme-token-only stylesheet. |
+| [`index.json`](index.json) | Format-1 plugin index for DSH Discover. |
+| [`cordis.patch.yml`](cordis.patch.yml) | Bundle patch that inserts the plugin row. |
+| [`icons/paperstudio.svg`](icons/paperstudio.svg) | Plugin icon and index icon. |
+
+**中文**
+
+### 构建 client bundle
+
+构建会生成 `client.js`。运行时没有外部 npm 依赖；KaTeX 在构建时打包，遵循其 MIT 许可证（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
+
+### 项目结构
+
+上表逐项说明了 Host 命令、Client 入口、工作台 UI、状态与导出、PDF 提取、KaTeX/Markdown 渲染、样式、索引、patch 与图标的位置。
+
+## Distribution
+
+PaperStudio is distributed as a public GitHub repository and a self-contained format-1 index. There is no official DeepSeek plugin store; DSH's Discover reads indexes, and community directories such as [dsh.so](https://www.dsh.so/) are independent projects.
+
+To list the plugin in a community market, submit the repository URL:
+
+```
+https://github.com/ddanielwang/paperstudio
+```
+
+Suggested repository topics: `dsh-plugin`, `deepseek-harness`, `paper-reading`, `pdf`, `notes`, `latex`.
+
+**中文**
+
+PaperStudio 以公开 GitHub 仓库 + 自包含的 format-1 索引分发。DeepSeek 没有官方插件商店；DSH Discover 读取索引，dsh.so 等社区目录是独立项目。
+
+如需提交到社区市场，提交上面的仓库地址即可。建议的仓库话题：`dsh-plugin`、`deepseek-harness`、`paper-reading`、`pdf`、`notes`、`latex`。
+
+## Release notes
+
+- **1.0.2** — repository URL corrected to `ddanielwang/paperstudio`; explicit SPDX `MIT` in `package.json`; `dsh.bundle` retained and `main` added; bilingual README and standard MIT text so GitHub detects MIT.
+- **1.0.1** — fixed the repository URL from the initial `paperstudio-dsh` path.
+- **1.0.0** — first public release.
+
+**中文**
+
+- **1.0.2** — 仓库地址修正为 `ddanielwang/paperstudio`；`package.json` 明确声明 SPDX `MIT`；保留 `dsh.bundle` 并补充 `main`；README 改为中英双语，LICENSE 恢复标准 MIT 文本，确保 GitHub 能识别 MIT。
+- **1.0.1** — 修正初始版本中的 `paperstudio-dsh` 仓库路径。
+- **1.0.0** — 首个公开版本。
+
+## License
+
+MIT. The SPDX identifier is declared in [`package.json`](package.json) (`"license": "MIT"`) and the full text is in [`LICENSE`](LICENSE). Third-party notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+**中文**
+
+MIT。SPDX 标识声明在 [`package.json`](package.json)（`"license": "MIT"`），完整文本见 [`LICENSE`](LICENSE)，第三方声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+
+## Links
+
+- [GitHub repository](https://github.com/ddanielwang/paperstudio)
+- [Issues](https://github.com/ddanielwang/paperstudio/issues)
+- [Plugin index](index.json)
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
