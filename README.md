@@ -9,10 +9,10 @@
 
 ```sh
 # 跟随默认分支
-dsh plugin --profile desktop add github:ddanielwang/paperstudio-dsh
+dsh plugin --profile desktop add github:ddanielwang/paperstudio
 
-# 固定到 1.0.0 标签，避免后续提交改变安装内容
-dsh plugin --profile desktop add github:ddanielwang/paperstudio-dsh#v1.0.0
+# 固定到 1.0.1 标签，避免后续提交改变安装内容
+dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.1
 ```
 
 把 `desktop` 换成你的 profile 名。git 安装获取的是仓库源码；本仓库已提交构建好的 `client.js`，不需要额外构建步骤，也不需要 allowlist 构建脚本。
@@ -20,7 +20,7 @@ dsh plugin --profile desktop add github:ddanielwang/paperstudio-dsh#v1.0.0
 ### 在 DSH Discover 中添加索引
 
 ```
-https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio-dsh@v1.0.0/index.json
+https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
 ```
 
 Plugins → Experimental → 打开 **Custom plugin indexes** → Discover → Manage index sources → 粘贴上面的 URL。
@@ -28,7 +28,7 @@ Plugins → Experimental → 打开 **Custom plugin indexes** → Discover → M
 ### 离线安装包
 
 ```sh
-dsh plugin --profile desktop add ./paperstudio-dsh-1.0.0.tgz
+dsh plugin --profile desktop add ./paperstudio-dsh-1.0.1.tgz
 ```
 
 - 适配范围：DSH `>=0.2.2-0 <0.3.0`（开发与验证版本为 `0.2.2-rc.5`）。

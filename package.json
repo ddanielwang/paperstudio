@@ -1,16 +1,16 @@
 {
   "name": "paperstudio-dsh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PaperStudio｜全能科研论文精读助手：全文锚定上下文、局部段落精读、原文依据核对、术语/符号追踪与结构化笔记。PaperStudio: a full-paper anchored reading workspace for English academic papers.",
   "license": "MIT",
   "author": "ddanielwang",
-  "homepage": "https://github.com/ddanielwang/paperstudio-dsh#readme",
+  "homepage": "https://github.com/ddanielwang/paperstudio#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ddanielwang/paperstudio-dsh.git"
+    "url": "git+https://github.com/ddanielwang/paperstudio.git"
   },
   "bugs": {
-    "url": "https://github.com/ddanielwang/paperstudio-dsh/issues"
+    "url": "https://github.com/ddanielwang/paperstudio/issues"
   },
   "keywords": [
     "dsh-plugin",
