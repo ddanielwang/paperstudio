@@ -23,7 +23,17 @@ dsh plugin --profile desktop add github:ddanielwang/paperstudio#v1.0.1
 https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
 ```
 
+如果 `cdn.jsdelivr.net` 在你的网络不可达，改用同一索引的镜像（内容完全一致）：
+
+```
+https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
+https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.1/index.json
+https://raw.githubusercontent.com/ddanielwang/paperstudio/v1.0.1/index.json
+```
+
 Plugins → Experimental → 打开 **Custom plugin indexes** → Discover → Manage index sources → 粘贴上面的 URL。
+
+> 请使用 `v1.0.1`。`v1.0.0` 的包元数据指向旧仓库名 `paperstudio-dsh`，已被 1.0.1 取代；不要使用 v1.0.0 的索引地址。
 
 ### 离线安装包
 
