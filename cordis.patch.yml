@@ -1,0 +1,6 @@
+# PaperStudio bundle: one Host/Client row. The Host half registers the internal
+# `paperstudio` command that carries the model requests; the Client half owns
+# the reading workspace below the composer.
+- insert:
+    - id: paperstudio
+      name: 'paperstudio-dsh'

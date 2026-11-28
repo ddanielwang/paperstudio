@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <mask id="paperstudio-lens-cut">
+      <rect width="36" height="36" fill="#ffffff"/>
+      <circle cx="23.4" cy="22.6" r="4.3" fill="#000000"/>
+    </mask>
+  </defs>
+  <g mask="url(#paperstudio-lens-cut)">
+    <path d="M8 5.5h12.6L26 10.9V28H8z" fill="#EDF0FB" stroke="#48549E" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M20.6 5.5v5.4H26" fill="none" stroke="#48549E" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M11.4 13.2h7.2" stroke="#7A85C4" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M11.4 16.6h9.4" stroke="#7A85C4" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M11.4 20h5.4" stroke="#7A85C4" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="11.4" cy="23.4" r="1.15" fill="#DE9B3C"/>
+  </g>
+  <circle cx="23.4" cy="22.6" r="4.8" fill="none" stroke="#2E3A86" stroke-width="1.9"/>
+  <path d="M26.9 26.2L31 30.3" stroke="#2E3A86" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

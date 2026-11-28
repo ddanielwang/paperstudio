@@ -1,0 +1,63 @@
+{
+  "name": "paperstudio-dsh",
+  "version": "1.0.0",
+  "description": "PaperStudio｜全能科研论文精读助手：全文锚定上下文、局部段落精读、原文依据核对、术语/符号追踪与结构化笔记。PaperStudio: a full-paper anchored reading workspace for English academic papers.",
+  "license": "MIT",
+  "author": "ddanielwang",
+  "homepage": "https://github.com/ddanielwang/paperstudio-dsh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ddanielwang/paperstudio-dsh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ddanielwang/paperstudio-dsh/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "paper-reading",
+    "research",
+    "academic-paper",
+    "pdf",
+    "notes",
+    "latex"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-0 <0.3.0"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg",
+    "index.json",
+    "icons",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "scripts"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
