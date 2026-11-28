@@ -133,13 +133,15 @@ dsh plugin --profile <profile> add ./paperstudio-dsh-1.0.2.tgz
 
 ## The three tabs
 
-| Tab | English | 中文 |
-| --- | --- | --- |
-| Analysis & Evidence | Structured cards for each action, interactive quizzes, and evidence search with verdicts and verified quotes. Each card can be copied, deleted, or edited into a note. | 每个动作的结构化卡片、可作答的练习题、带结论与引文核对的原文依据检索。卡片支持复制、删除、编辑后入笔记。 |
-| Glossary & Notation | Symbol/English term, Chinese meaning, algorithm/physics note, first-seen context, source tag, and manual CRUD. | 符号/英文原词、中文含义、算法/物理说明、首次出现语境、来源标记，以及手动增删改。 |
-| Research Notebook | Free notes and archived AI cards, tag and section filters, Markdown export. | 自由笔记与归档的 AI 卡片、标签/章节筛选、Markdown 导出。 |
+- **Analysis & Evidence** — structured cards for each action, interactive quizzes, and evidence search with verdicts and verified quotes. Each card can be copied, deleted, or edited into a note.
+- **Glossary & Notation** — symbol/English term, Chinese meaning, algorithm or physics note, first-seen context, source tag, and manual add/edit/delete/search.
+- **Research Notebook** — free notes and archived AI cards, tag and section filters, and Markdown export.
 
-> The table is a compact bilingual index; the detailed behavior below is written in both languages. / 上表是紧凑的双语索引；下面的细节同样以中英双语给出。
+**中文**
+
+- **解析与循证** — 每个动作的结构化卡片、可作答的练习题、带结论与引文核对的原文依据检索。卡片支持复制、删除、编辑后入笔记。
+- **术语与符号** — 符号/英文原词、中文含义、算法或物理说明、首次出现语境、来源标记，以及手动新增、编辑、删除与搜索。
+- **结构化笔记** — 自由笔记与归档的 AI 卡片，支持标签与章节筛选，并可导出 Markdown。
 
 ## Find Evidence: the quote rule
 
@@ -212,18 +214,18 @@ The build writes `client.js`. The runtime has no external npm dependencies; KaTe
 
 ### Project structure
 
-| Path | Purpose |
-| --- | --- |
-| [`index.js`](index.js) | Host half: registers the internal `paperstudio` command, calls the selected model, validates JSON, verifies evidence quotes. |
-| [`src/client.jsx`](src/client.jsx) | Client entry: registers the composer launcher and the chat command row. |
-| [`src/views.jsx`](src/views.jsx) | Workspace UI: paper panel, passage panel, three tabs, dialogs. |
-| [`src/studio.jsx`](src/studio.jsx) | State, localStorage, action orchestration, Markdown export. |
-| [`src/pdf-text.js`](src/pdf-text.js) | Dependency-free PDF text extraction (object streams, Flate, ToUnicode CMaps, content streams). |
-| [`src/ui.jsx`](src/ui.jsx) | KaTeX rendering, lightweight Markdown, icons, modal dialog. |
-| [`src/styles.js`](src/styles.js) | Theme-token-only stylesheet. |
-| [`index.json`](index.json) | Format-1 plugin index for DSH Discover. |
-| [`cordis.patch.yml`](cordis.patch.yml) | Bundle patch that inserts the plugin row. |
-| [`icons/paperstudio.svg`](icons/paperstudio.svg) | Plugin icon and index icon. |
+| Path | Purpose (English) | 用途（中文） |
+| --- | --- | --- |
+| [`index.js`](index.js) | Host half: registers the internal `paperstudio` command, calls the selected model, validates JSON, verifies evidence quotes. | Host 半部：注册内部 `paperstudio` 命令、调用所选模型、校验 JSON、核对引文。 |
+| [`src/client.jsx`](src/client.jsx) | Client entry: registers the composer launcher and the chat command row. | Client 入口：注册输入框下方入口与聊天命令状态行。 |
+| [`src/views.jsx`](src/views.jsx) | Workspace UI: paper panel, passage panel, three tabs, dialogs. | 工作台 UI：论文面板、段落面板、三个标签页与弹窗。 |
+| [`src/studio.jsx`](src/studio.jsx) | State, localStorage, action orchestration, Markdown export. | 状态、localStorage、动作编排与 Markdown 导出。 |
+| [`src/pdf-text.js`](src/pdf-text.js) | Dependency-free PDF text extraction (object streams, Flate, ToUnicode CMaps, content streams). | 零依赖 PDF 文本提取（对象流、Flate、ToUnicode CMap、内容流）。 |
+| [`src/ui.jsx`](src/ui.jsx) | KaTeX rendering, lightweight Markdown, icons, modal dialog. | KaTeX 渲染、轻量 Markdown、图标与模态弹窗。 |
+| [`src/styles.js`](src/styles.js) | Theme-token-only stylesheet. | 仅使用主题 token 的样式表。 |
+| [`index.json`](index.json) | Format-1 plugin index for DSH Discover. | 供 DSH Discover 使用的 format-1 插件索引。 |
+| [`cordis.patch.yml`](cordis.patch.yml) | Bundle patch that inserts the plugin row. | 插入插件行的 bundle patch。 |
+| [`icons/paperstudio.svg`](icons/paperstudio.svg) | Plugin icon and index icon. | 插件图标与索引图标。 |
 
 **中文**
 
@@ -232,8 +234,6 @@ The build writes `client.js`. The runtime has no external npm dependencies; KaTe
 构建会生成 `client.js`。运行时没有外部 npm 依赖；KaTeX 在构建时打包，遵循其 MIT 许可证（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。
 
 ### 项目结构
-
-上表逐项说明了 Host 命令、Client 入口、工作台 UI、状态与导出、PDF 提取、KaTeX/Markdown 渲染、样式、索引、patch 与图标的位置。
 
 ## Distribution
 
@@ -275,9 +275,9 @@ MIT. The SPDX identifier is declared in [`package.json`](package.json) (`"licens
 
 MIT。SPDX 标识声明在 [`package.json`](package.json)（`"license": "MIT"`），完整文本见 [`LICENSE`](LICENSE)，第三方声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
-## Links
+## Links / 链接
 
-- [GitHub repository](https://github.com/ddanielwang/paperstudio)
-- [Issues](https://github.com/ddanielwang/paperstudio/issues)
-- [Plugin index](index.json)
+- [GitHub repository / GitHub 仓库](https://github.com/ddanielwang/paperstudio)
+- [Issues / 问题反馈](https://github.com/ddanielwang/paperstudio/issues)
+- [Plugin index / 插件索引](index.json)
 - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
