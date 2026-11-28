@@ -46,7 +46,7 @@
   },
   "plugins": [
     {
-      "name": "paperstudio-dsh",
+      "name": "paperstudio",
       "title": {
         "en": "PaperStudio",
         "zh": "PaperStudio｜全能科研论文精读助手"
@@ -75,9 +75,7 @@
           "version": "1.0.3",
           "publishTimestamp": 1795837854,
           "source": {
-            "type": "git",
-            "url": "https://github.com/ddanielwang/paperstudio",
-            "commit": "e7688068e12dbb74439fbc25dd5e67a9982ce2f5"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.2.2-0 <0.3.0"

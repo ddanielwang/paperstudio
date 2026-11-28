@@ -4,7 +4,7 @@
 
 **面向英文学术论文精读的全文锚定工作台 —— DeepSeek Harness（DSH）插件。**
 
-Release `1.0.3` · License MIT · DSH `>=0.2.2-0 <0.3.0` · [GitHub repository](https://github.com/ddanielwang/paperstudio)
+Release `1.0.3` · npm `paperstudio@1.0.3` · License MIT · DSH `>=0.2.2-0 <0.3.0` · [GitHub repository](https://github.com/ddanielwang/paperstudio)
 
 ---
 
@@ -56,13 +56,15 @@ PaperStudio 是面向学生与科研人员的英文学术论文精读工作台�
 
 ## Installation
 
-### From GitHub (recommended)
+### From npm (recommended)
 
 ```sh
-# Pin the release tag
-dsh plugin --profile <profile> add github:ddanielwang/paperstudio#v1.0.3
+dsh plugin --profile <profile> add paperstudio@1.0.3
+```
 
-# Or track the default branch
+### From GitHub
+
+```sh
 dsh plugin --profile <profile> add github:ddanielwang/paperstudio
 ```
 
@@ -73,18 +75,18 @@ Replace `<profile>` with your DSH profile name (for example `desktop`). The repo
 Add this URL as an index source in DSH: **Plugins → Experimental → Custom plugin indexes → Discover → Manage index sources**.
 
 ```
-https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.3/index.json
+https://fastly.jsdelivr.net/gh/ddanielwang/paperstudio@main/index.json
 ```
 
 The same index is mirrored at:
 
 ```
-https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.3/index.json
-https://raw.githubusercontent.com/ddanielwang/paperstudio/v1.0.3/index.json
-https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@v1.0.3/index.json
+https://gcore.jsdelivr.net/gh/ddanielwang/paperstudio@main/index.json
+https://raw.githubusercontent.com/ddanielwang/paperstudio/main/index.json
+https://cdn.jsdelivr.net/gh/ddanielwang/paperstudio@main/index.json
 ```
 
-The index pins the install source to a specific commit. Use `v1.0.3`; `v1.0.0`–`v1.0.2` are historical releases.
+The index resolves to npm `paperstudio@1.0.3`; `v1.0.0`–`v1.0.2` are historical releases.
 
 ### Offline
 
@@ -92,18 +94,28 @@ Create a tarball and install it on another machine:
 
 ```sh
 npm pack
-dsh plugin --profile <profile> add ./paperstudio-dsh-1.0.3.tgz
+dsh plugin --profile <profile> add ./paperstudio-1.0.3.tgz
 ```
 
 **中文**
 
-### 从 GitHub 安装（推荐）
+### 从 npm 安装（推荐）
+
+```sh
+dsh plugin --profile <profile> add paperstudio@1.0.3
+```
+
+### 从 GitHub 安装
+
+```sh
+dsh plugin --profile <profile> add github:ddanielwang/paperstudio
+```
 
 把 `<profile>` 换成你的 DSH profile 名（例如 `desktop`）。仓库已包含构建好的 `client.js`，git 安装不需要额外构建，也不需要放行构建脚本。
 
 ### 从 Discover 索引安装
 
-在 DSH 中打开 **Plugins → Experimental → 打开 Custom plugin indexes → Discover → Manage index sources**，添加上面的 `fastly` 地址即可；其余三个是同一索引的镜像。索引会把安装源固定到具体提交。请使用 `v1.0.3`；`v1.0.0`–`v1.0.2` 是历史版本。
+在 DSH 中打开 **Plugins → Experimental → 打开 Custom plugin indexes → Discover → Manage index sources**，添加上面的 `fastly` 地址即可；其余三个是同一索引的镜像。索引解析为 npm `paperstudio@1.0.3`；`v1.0.0`–`v1.0.2` 是历史版本。
 
 ### 离线安装
 
@@ -255,7 +267,7 @@ PaperStudio 以公开 GitHub 仓库 + 自包含的 format-1 索引分发。DeepS
 
 ## Release notes
 
-- **1.0.3** — bilingual README and standard MIT license text included in the tagged release; package metadata unchanged from 1.0.2.
+- **1.0.3** — published to npm as `paperstudio@1.0.3`; bilingual README, standard MIT text, and npm-aligned package metadata.
 - **1.0.2** — repository URL corrected to `ddanielwang/paperstudio`; package metadata fixed (explicit SPDX `MIT` in `package.json`, `dsh.bundle` retained, `main` added).
 - **Documentation (main)** — README rewritten in English and Chinese; standard MIT license text restored so GitHub detects MIT; the SPDX identifier remains declared in `package.json`.
 - **1.0.1** — fixed the repository URL from the initial `paperstudio-dsh` path.
@@ -263,7 +275,7 @@ PaperStudio 以公开 GitHub 仓库 + 自包含的 format-1 索引分发。DeepS
 
 **中文**
 
-- **1.0.3** — 双语 README 与标准 MIT 文本进入正式 tag；包元数据与 1.0.2 一致。
+- **1.0.3** — 发布到 npm 为 `paperstudio@1.0.3`；包含双语 README、标准 MIT 文本，以及与 npm 对齐的包元数据。
 - **1.0.2** — 仓库地址修正为 `ddanielwang/paperstudio`；包元数据修复（`package.json` 明确声明 SPDX `MIT`，保留 `dsh.bundle`，补充 `main`）。
 - **文档更新（main）** — README 改为中英双语；LICENSE 恢复标准 MIT 文本，确保 GitHub 能识别 MIT；SPDX 标识仍声明在 `package.json`。
 - **1.0.1** — 修正初始版本中的 `paperstudio-dsh` 仓库路径。

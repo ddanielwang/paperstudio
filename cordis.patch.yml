@@ -3,4 +3,4 @@
 # the reading workspace below the composer.
 - insert:
     - id: paperstudio
-      name: 'paperstudio-dsh'
+      name: 'paperstudio'
